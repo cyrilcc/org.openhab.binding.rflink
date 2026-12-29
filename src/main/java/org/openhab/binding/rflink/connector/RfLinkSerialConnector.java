@@ -1,5 +1,5 @@
 /**
- * Copyright (c) 2010-2023 Contributors to the openHAB project
+ * Copyright (c) 2010-2026 Contributors to the openHAB project
  *
  * See the NOTICE file(s) distributed with this work for additional
  * information.
@@ -18,10 +18,9 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HexFormat;
 import java.util.Iterator;
 import java.util.List;
-
-import javax.xml.bind.DatatypeConverter;
 
 import org.eclipse.jdt.annotation.NonNullByDefault;
 import org.openhab.binding.rflink.RfLinkBindingConstants;
@@ -151,7 +150,7 @@ public class RfLinkSerialConnector implements RfLinkConnectorInterface, SerialPo
 
                 byte[] messageData = (message + RfLinkBindingConstants.NEW_LINE).getBytes();
                 logger.debug("Send data (after {}ms, len={}): {}", towait, messageData.length,
-                        DatatypeConverter.printHexBinary(messageData));
+                        HexFormat.of().withUpperCase().formatHex(messageData));
                 if (towait > 0) {
                     try {
                         Thread.sleep(towait);
